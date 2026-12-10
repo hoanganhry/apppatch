@@ -74,7 +74,7 @@ struct ThreeOneOSFiveApp: App {
                             .font(.subheadline).foregroundStyle(.white.opacity(0.7))
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.black.ignoresSafeArea())
+                    .background(AppTheme.pageBackground.ignoresSafeArea())
                     .zIndex(2)
                 }
             }

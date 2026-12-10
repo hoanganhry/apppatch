@@ -27,41 +27,54 @@ struct AnimatedAppBackground: View {
 
     @ViewBuilder
     private func backgroundSweep(proxy: GeometryProxy, progress: Double) -> some View {
-        let diagonalWidth = max(proxy.size.width * 0.34, 140)
-        let travel = proxy.size.width + diagonalWidth
-        let x = -diagonalWidth + travel * progress
+        let travel = proxy.size.width + 180
+        let reverseTravel = proxy.size.height + 220
+        let phaseA = progress
+        let phaseB = 1.0 - progress
+        let rayOpacity = colorScheme == .dark ? 0.22 : 0.16
 
         ZStack {
-            LinearGradient(
-                colors: [
-                    .clear,
-                    (colorScheme == .dark ? Color.white : Color.white).opacity(colorScheme == .dark ? 0.018 : 0.24),
-                    AppTheme.accent.opacity(colorScheme == .dark ? 0.105 : 0.09),
-                    (colorScheme == .dark ? Color.white : Color.white).opacity(colorScheme == .dark ? 0.018 : 0.24),
-                    .clear
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .frame(width: diagonalWidth, height: proxy.size.height * 1.7)
-            .rotationEffect(.degrees(-28))
-            .offset(x: x, y: proxy.size.height * 0.10)
-            .blur(radius: 5)
+            beam(width: 10, height: proxy.size.height * 1.65,
+                 x: -120 + travel * phaseA,
+                 y: proxy.size.height * 0.12,
+                 angle: -28, opacity: rayOpacity)
 
-            LinearGradient(
-                colors: [.clear, AppTheme.accent.opacity(colorScheme == .dark ? 0.055 : 0.05), .clear],
-                startPoint: .topTrailing,
-                endPoint: .bottomLeading
-            )
-            .frame(width: diagonalWidth * 0.72, height: proxy.size.height * 1.5)
-            .rotationEffect(.degrees(32))
-            .offset(
-                x: proxy.size.width - x * 0.72,
-                y: -proxy.size.height * 0.12
-            )
-            .blur(radius: 8)
+            beam(width: 8, height: proxy.size.height * 1.55,
+                 x: proxy.size.width + 120 - travel * phaseB,
+                 y: proxy.size.height * 0.18,
+                 angle: 28, opacity: rayOpacity * 0.82)
+
+            beam(width: 7, height: proxy.size.width * 1.45,
+                 x: proxy.size.width * 0.28,
+                 y: -170 + reverseTravel * phaseA,
+                 angle: 62, opacity: rayOpacity * 0.65)
+
+            beam(width: 6, height: proxy.size.width * 1.35,
+                 x: proxy.size.width * 0.72,
+                 y: proxy.size.height + 170 - reverseTravel * phaseB,
+                 angle: -62, opacity: rayOpacity * 0.72)
         }
         .allowsHitTesting(false)
+    }
+
+    @ViewBuilder
+    private func beam(width: CGFloat, height: CGFloat, x: CGFloat, y: CGFloat,
+                       angle: Double, opacity: Double) -> some View {
+        LinearGradient(
+            colors: [
+                .clear,
+                Color.white.opacity(opacity * 0.24),
+                AppTheme.accent.opacity(opacity),
+                Color.white.opacity(opacity * 0.18),
+                .clear
+            ],
+            startPoint: .leading,
+            endPoint: .trailing
+        )
+        .frame(width: width, height: height)
+        .rotationEffect(.degrees(angle))
+        .offset(x: x, y: y)
+        .blur(radius: 1.5)
     }
 }
 

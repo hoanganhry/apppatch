@@ -130,8 +130,6 @@ struct ContentView: View {
     @ViewBuilder
     private func sectionContent(_ section: AppSection) -> some View {
         ZStack {
-            AnimatedAppBackground()
-
             switch section {
             case .home:
                 RepositoryHomeView(
