@@ -77,14 +77,17 @@ struct OnboardingView: View {
                 .foregroundStyle(ink)
             VStack(spacing: 0) {
                 ForEach(AppLanguage.allCases) { option in
-                    Button { languageCode = option.rawValue } label: {
+                    Button {
+                        languageCode = option.rawValue
+                    } label: {
                         HStack {
                             Text(option.displayName).font(.system(size: 19, weight: .medium))
                             Spacer()
                             if option.rawValue == languageCode {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .font(.system(size: 25)).foregroundStyle(Color.black)
-                                    .padding(5).background(ink, in: Circle())
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 22, weight: .semibold))
+                                    .foregroundStyle(ink)
+                                    .transition(.opacity)
                             }
                         }
                         .foregroundStyle(option.rawValue == languageCode ? ink : Color.white.opacity(0.72))
