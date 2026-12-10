@@ -139,7 +139,7 @@ struct RepositoryHomeView: View {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()
-                .scaleEffect(1.16)
+                .scaleEffect(1.42)
                 .clipped()
         } else {
             Image(systemName: "gamecontroller.fill")
@@ -442,7 +442,7 @@ private struct RepositoryGameActionsView: View {
                 Image(uiImage: icon)
                     .resizable()
                     .scaledToFill()
-                    .scaleEffect(1.16)
+                    .scaleEffect(1.42)
                     .frame(width: 56, height: 56)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             } else {

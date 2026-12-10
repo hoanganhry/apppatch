@@ -33,9 +33,9 @@ struct OnboardingView: View {
                         }
                     }
                     .padding(.horizontal, 24)
-                    .padding(.top, 26)
-                    .padding(.bottom, 24)
-                    .frame(maxWidth: 620)
+                    .padding(.top, 12)
+                    .padding(.bottom, 12)
+                    .frame(maxWidth: 520)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                 }
                 footer
@@ -53,7 +53,7 @@ struct OnboardingView: View {
             AppLogo(size: 66)
                 .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(.white.opacity(0.30), lineWidth: 1.5))
             VStack(alignment: .leading, spacing: 3) {
-                Text("Tú bé bỏng")
+                Text("TÃº bÃ© bá»ng")
                     .font(.system(size: 34, weight: .semibold, design: .serif))
                     .foregroundStyle(ink)
                 Text("FFXC  /  PRIVATE EDITION")
@@ -71,7 +71,7 @@ struct OnboardingView: View {
     private var languagePage: some View {
         VStack(alignment: .leading, spacing: 22) {
             Text(language.text("onboarding.language_title"))
-                .font(.system(size: 29, weight: .semibold, design: .serif))
+                .font(.system(size: 24, weight: .semibold, design: .serif))
                 .foregroundStyle(ink)
             VStack(spacing: 0) {
                 ForEach(AppLanguage.allCases) { option in
@@ -79,7 +79,7 @@ struct OnboardingView: View {
                         languageCode = option.rawValue
                     } label: {
                         HStack {
-                            Text(option.displayName).font(.system(size: 19, weight: .medium))
+                            Text(option.displayName).font(.system(size: 16, weight: .medium))
                             Spacer()
                             if option.rawValue == languageCode {
                                 ZStack {
@@ -88,12 +88,12 @@ struct OnboardingView: View {
                                         .font(.system(size: 18, weight: .bold))
                                         .foregroundStyle(.black)
                                 }
-                                .frame(width: 38, height: 38)
+                                .frame(width: 30, height: 30)
                                 .transition(.opacity)
                             }
                         }
                         .foregroundStyle(option.rawValue == languageCode ? ink : Color.white.opacity(0.72))
-                        .padding(.horizontal, 18).frame(minHeight: 58)
+                        .padding(.horizontal, 16).frame(minHeight: 50)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -102,19 +102,19 @@ struct OnboardingView: View {
                     }
                 }
             }
-            .padding(8)
-            .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 17))
-            .overlay(RoundedRectangle(cornerRadius: 17).stroke(.white.opacity(0.2), lineWidth: 1))
+            .padding(6)
+            .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).stroke(.white.opacity(0.14), lineWidth: 0.8))
         }
     }
 
     private var devicePage: some View {
         VStack(alignment: .leading, spacing: 20) {
             Text(language.text("onboarding.device_title"))
-                .font(.system(size: 29, weight: .semibold, design: .serif)).foregroundStyle(ink)
+                .font(.system(size: 24, weight: .semibold, design: .serif)).foregroundStyle(ink)
 
-            VStack(alignment: .leading, spacing: 16) {
-                HStack(spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 12) {
                     Image(systemName: "number")
                         .font(.title2.bold()).foregroundStyle(accent)
                         .frame(width: 54, height: 54)
@@ -137,7 +137,7 @@ struct OnboardingView: View {
                     }
                     .font(.headline).foregroundStyle(.black)
                     .frame(maxWidth: .infinity, minHeight: 58)
-                    .background(ink, in: RoundedRectangle(cornerRadius: 13))
+                    .background(ink, in: RoundedRectangle(cornerRadius: 11))
                 }
                 .disabled(isWaitingForDevice)
                 .buttonStyle(.plain)
@@ -149,18 +149,18 @@ struct OnboardingView: View {
                 errorText
             }
             .padding(16)
-            .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 17))
-            .overlay(RoundedRectangle(cornerRadius: 17).stroke(.white.opacity(0.2), lineWidth: 1))
+            .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 10))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white.opacity(0.2), lineWidth: 1))
         }
     }
 
     private var keyPage: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text(language.text("onboarding.key_title"))
-                .font(.system(size: 29, weight: .semibold, design: .serif))
+                .font(.system(size: 24, weight: .semibold, design: .serif))
                 .foregroundStyle(ink)
 
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 12) {
                     Image(systemName: "key.fill")
                         .font(.system(size: 20, weight: .semibold))
@@ -175,8 +175,8 @@ struct OnboardingView: View {
                         .frame(height: 58)
                 }
                 .padding(.horizontal, 12)
-                .background(Color.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 13))
-                .overlay(RoundedRectangle(cornerRadius: 13).stroke(.white.opacity(0.24), lineWidth: 1))
+                .background(Color.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 11))
+                .overlay(RoundedRectangle(cornerRadius: 11).stroke(.white.opacity(0.24), lineWidth: 1))
 
                 errorText
 
@@ -188,13 +188,13 @@ struct OnboardingView: View {
                     }
                     .font(.system(size: 19, weight: .semibold)).foregroundStyle(.black)
                     .frame(maxWidth: .infinity, minHeight: 62)
-                    .background(ink, in: RoundedRectangle(cornerRadius: 15))
+                    .background(ink, in: RoundedRectangle(cornerRadius: 11))
                 }
                 .disabled(isValidatingKey || deviceID == nil || apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
             .padding(16)
-            .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 17))
-            .overlay(RoundedRectangle(cornerRadius: 17).stroke(.white.opacity(0.2), lineWidth: 1))
+            .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 10))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white.opacity(0.2), lineWidth: 1))
         }
     }
 
@@ -223,7 +223,7 @@ struct OnboardingView: View {
                     Text(language.text("onboarding.continue"))
                         .font(.system(size: 19, weight: .semibold)).foregroundStyle(.black)
                         .frame(maxWidth: .infinity, minHeight: 62)
-                        .background(ink, in: RoundedRectangle(cornerRadius: 15))
+                        .background(ink, in: RoundedRectangle(cornerRadius: 11))
                 }
             } else if step == .device {
                 Button {
@@ -233,7 +233,7 @@ struct OnboardingView: View {
                     Text(language.text("onboarding.continue"))
                         .font(.system(size: 19, weight: .semibold)).foregroundStyle(.black)
                         .frame(maxWidth: .infinity, minHeight: 62)
-                        .background(ink, in: RoundedRectangle(cornerRadius: 15))
+                        .background(ink, in: RoundedRectangle(cornerRadius: 11))
                 }
                 .disabled(deviceID == nil)
                 .opacity(deviceID == nil ? 0.5 : 1)
@@ -304,7 +304,7 @@ struct OnboardingView: View {
 
     private func maskIdentifier(_ value: String) -> String {
         guard value.count > 12 else { return value }
-        return "\(value.prefix(6))â€¦\(value.suffix(6))"
+        return "\(value.prefix(6))Ã¢â‚¬Â¦\(value.suffix(6))"
     }
 }
 
