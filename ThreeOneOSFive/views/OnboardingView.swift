@@ -24,6 +24,7 @@ struct OnboardingView: View {
             AnimatedAppBackground()
             VStack(spacing: 0) {
                 brandHeader
+                Spacer(minLength: 12)
                 ScrollView(showsIndicators: false) {
                     Group {
                         switch step {
@@ -38,6 +39,7 @@ struct OnboardingView: View {
                     .frame(maxWidth: 520)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                 }
+                Spacer(minLength: 12)
                 footer
             }
         }
@@ -53,7 +55,7 @@ struct OnboardingView: View {
             AppLogo(size: 66)
                 .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(.white.opacity(0.30), lineWidth: 1.5))
             VStack(alignment: .leading, spacing: 3) {
-                Text("TÃº bÃ© bá»ng")
+                Text("Tú bé bỏng")
                     .font(.system(size: 34, weight: .semibold, design: .serif))
                     .foregroundStyle(ink)
                 Text("FFXC  /  PRIVATE EDITION")
