@@ -1,5 +1,53 @@
 import SwiftUI
 
+private struct DiagonalSweepModifier: ViewModifier {
+    let cornerRadius: CGFloat
+    let reverse: Bool
+    @State private var moved = false
+
+    func body(content: Content) -> some View {
+        content
+            .overlay {
+                GeometryReader { proxy in
+                    let sweepWidth = max(proxy.size.width * 0.72, 140)
+                    let startX = reverse ? proxy.size.width * 0.75 : -proxy.size.width * 0.75
+                    let endX = reverse ? -proxy.size.width * 0.75 : proxy.size.width * 0.75
+                    let startY = reverse ? proxy.size.height * 0.75 : -proxy.size.height * 0.75
+                    let endY = reverse ? -proxy.size.height * 0.75 : proxy.size.height * 0.75
+
+                    LinearGradient(
+                        colors: [
+                            .clear,
+                            .white.opacity(0.03),
+                            .white.opacity(0.30),
+                            .white.opacity(0.03),
+                            .clear
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                    .frame(width: sweepWidth, height: proxy.size.height * 1.8)
+                    .rotationEffect(.degrees(reverse ? -34 : 34))
+                    .offset(
+                        x: moved ? endX : startX,
+                        y: moved ? endY : startY
+                    )
+                    .blur(radius: 1.2)
+                    .animation(.easeInOut(duration: 3.0).repeatForever(autoreverses: true), value: moved)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+                .allowsHitTesting(false)
+            }
+            .onAppear { moved = true }
+    }
+}
+
+private extension View {
+    func diagonalSweep(cornerRadius: CGFloat = 17, reverse: Bool = false) -> some View {
+        modifier(DiagonalSweepModifier(cornerRadius: cornerRadius, reverse: reverse))
+    }
+}
+
 private enum SetupStep: Int, CaseIterable { case language, device, key }
 
 struct OnboardingView: View {
@@ -54,6 +102,7 @@ struct OnboardingView: View {
                 RoundedRectangle(cornerRadius: 13).stroke(.white.opacity(0.3), lineWidth: 1.5).frame(width: 66, height: 66)
                 Text("Y").font(.system(size: 47, weight: .regular, design: .serif)).foregroundStyle(ink)
             }
+            .diagonalSweep(cornerRadius: 13)
             VStack(alignment: .leading, spacing: 3) {
                 Text("Tú bé bỏng")
                     .font(.system(size: 34, weight: .semibold, design: .serif))
@@ -107,6 +156,7 @@ struct OnboardingView: View {
             .padding(8)
             .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 17))
             .overlay(RoundedRectangle(cornerRadius: 17).stroke(.white.opacity(0.2), lineWidth: 1))
+            .diagonalSweep(cornerRadius: 17)
         }
     }
 
@@ -140,6 +190,7 @@ struct OnboardingView: View {
                     .font(.headline).foregroundStyle(.black)
                     .frame(maxWidth: .infinity, minHeight: 58)
                     .background(ink, in: RoundedRectangle(cornerRadius: 13))
+                    .diagonalSweep(cornerRadius: 13, reverse: true)
                 }
                 .disabled(isWaitingForDevice)
                 .buttonStyle(.plain)
@@ -153,6 +204,7 @@ struct OnboardingView: View {
             .padding(16)
             .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 17))
             .overlay(RoundedRectangle(cornerRadius: 17).stroke(.white.opacity(0.2), lineWidth: 1))
+            .diagonalSweep(cornerRadius: 17, reverse: true)
         }
     }
 
@@ -175,6 +227,7 @@ struct OnboardingView: View {
                 .padding(.horizontal, 12)
                 .background(Color.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 13))
                 .overlay(RoundedRectangle(cornerRadius: 13).stroke(.white.opacity(0.24), lineWidth: 1))
+                .diagonalSweep(cornerRadius: 13)
 
                 errorText
 
@@ -187,12 +240,14 @@ struct OnboardingView: View {
                     .font(.system(size: 19, weight: .semibold)).foregroundStyle(.black)
                     .frame(maxWidth: .infinity, minHeight: 62)
                     .background(ink, in: RoundedRectangle(cornerRadius: 15))
+                    .diagonalSweep(cornerRadius: 15, reverse: true)
                 }
                 .disabled(isValidatingKey || deviceID == nil || apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
             .padding(16)
             .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 17))
             .overlay(RoundedRectangle(cornerRadius: 17).stroke(.white.opacity(0.2), lineWidth: 1))
+            .diagonalSweep(cornerRadius: 17, reverse: false)
         }
     }
 
@@ -222,6 +277,7 @@ struct OnboardingView: View {
                         .font(.system(size: 19, weight: .semibold)).foregroundStyle(.black)
                         .frame(maxWidth: .infinity, minHeight: 62)
                         .background(ink, in: RoundedRectangle(cornerRadius: 15))
+                        .diagonalSweep(cornerRadius: 15)
                 }
             } else if step == .device {
                 Button {
@@ -232,6 +288,7 @@ struct OnboardingView: View {
                         .font(.system(size: 19, weight: .semibold)).foregroundStyle(.black)
                         .frame(maxWidth: .infinity, minHeight: 62)
                         .background(ink, in: RoundedRectangle(cornerRadius: 15))
+                        .diagonalSweep(cornerRadius: 15, reverse: true)
                 }
                 .disabled(deviceID == nil)
                 .opacity(deviceID == nil ? 0.5 : 1)
