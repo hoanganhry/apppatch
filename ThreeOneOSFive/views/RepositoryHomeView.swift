@@ -44,7 +44,6 @@ struct RepositoryHomeView: View {
                 await store.refreshAllAndWait()
             }
             .toolbar(.hidden, for: .navigationBar)
-            .preferredColorScheme(.dark)
             .navigationDestination(for: RepositoryGameChoice.self) { game in
                 RepositoryGameActionsView(
                     game: game,
@@ -137,7 +136,11 @@ struct RepositoryHomeView: View {
     private func gameIcon(for bundleID: String) -> some View {
         let assetName = bundleID == "com.dts.freefiremax" ? "FreeFireMaxIcon" : "FreeFireClassicIcon"
         if let image = UIImage(named: assetName) {
-            Image(uiImage: image).resizable().scaledToFill()
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFill()
+                .scaleEffect(1.16)
+                .clipped()
         } else {
             Image(systemName: "gamecontroller.fill")
                 .font(.system(size: 30, weight: .semibold))
@@ -439,6 +442,7 @@ private struct RepositoryGameActionsView: View {
                 Image(uiImage: icon)
                     .resizable()
                     .scaledToFill()
+                    .scaleEffect(1.16)
                     .frame(width: 56, height: 56)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             } else {
