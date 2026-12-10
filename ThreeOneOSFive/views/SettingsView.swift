@@ -54,8 +54,6 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text(language.text("dashboard.features"))
-                } footer: {
-                    Text(language.text("settings.developer_mode_footer"))
                 }
 
                 Section(language.text("common.device")) {
@@ -86,8 +84,6 @@ struct SettingsView: View {
                     .padding(.vertical, 2)
                 } header: {
                     Text(language.text("settings.verified_versions"))
-                } footer: {
-                    Text(language.text("settings.supported_versions_footer"))
                 }
 
                 Section {
