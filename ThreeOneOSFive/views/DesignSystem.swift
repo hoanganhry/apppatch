@@ -1,5 +1,70 @@
 import SwiftUI
 
+struct AnimatedAppBackground: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack {
+                Color(colorScheme == .dark
+                    ? UIColor(red: 0.055, green: 0.055, blue: 0.075, alpha: 1)
+                    : UIColor(red: 0.955, green: 0.955, blue: 0.965, alpha: 1))
+
+                if reduceMotion {
+                    backgroundSweep(proxy: proxy, progress: 0.32)
+                } else {
+                    TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+                        let elapsed = timeline.date.timeIntervalSinceReferenceDate
+                        let progress = (elapsed.truncatingRemainder(dividingBy: 8.0) / 8.0)
+                        backgroundSweep(proxy: proxy, progress: progress)
+                    }
+                }
+            }
+        }
+        .ignoresSafeArea()
+    }
+
+    @ViewBuilder
+    private func backgroundSweep(proxy: GeometryProxy, progress: Double) -> some View {
+        let diagonalWidth = max(proxy.size.width * 0.34, 140)
+        let travel = proxy.size.width + diagonalWidth
+        let x = -diagonalWidth + travel * progress
+
+        ZStack {
+            LinearGradient(
+                colors: [
+                    .clear,
+                    (colorScheme == .dark ? Color.white : Color.white).opacity(colorScheme == .dark ? 0.018 : 0.24),
+                    AppTheme.accent.opacity(colorScheme == .dark ? 0.105 : 0.09),
+                    (colorScheme == .dark ? Color.white : Color.white).opacity(colorScheme == .dark ? 0.018 : 0.24),
+                    .clear
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .frame(width: diagonalWidth, height: proxy.size.height * 1.7)
+            .rotationEffect(.degrees(-28))
+            .offset(x: x, y: proxy.size.height * 0.10)
+            .blur(radius: 5)
+
+            LinearGradient(
+                colors: [.clear, AppTheme.accent.opacity(colorScheme == .dark ? 0.055 : 0.05), .clear],
+                startPoint: .topTrailing,
+                endPoint: .bottomLeading
+            )
+            .frame(width: diagonalWidth * 0.72, height: proxy.size.height * 1.5)
+            .rotationEffect(.degrees(32))
+            .offset(
+                x: proxy.size.width - x * 0.72,
+                y: -proxy.size.height * 0.12
+            )
+            .blur(radius: 8)
+        }
+        .allowsHitTesting(false)
+    }
+}
+
 enum AppTheme {
     static let accent = Color(
         uiColor: UIColor { traits in
