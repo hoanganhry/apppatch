@@ -55,7 +55,7 @@ struct OnboardingView: View {
                 Text("Y").font(.system(size: 47, weight: .regular, design: .serif)).foregroundStyle(ink)
             }
             VStack(alignment: .leading, spacing: 3) {
-                Text("Hoàng Xuân Tú")
+                Text("Tú bé bỏng")
                     .font(.system(size: 34, weight: .semibold, design: .serif))
                     .foregroundStyle(ink)
                 Text("FFXC  /  PRIVATE EDITION")
@@ -84,15 +84,18 @@ struct OnboardingView: View {
                             Text(option.displayName).font(.system(size: 19, weight: .medium))
                             Spacer()
                             if option.rawValue == languageCode {
-                                Image(systemName: "checkmark")
-                                    .font(.system(size: 22, weight: .semibold))
-                                    .foregroundStyle(ink)
-                                    .transition(.opacity)
+                                ZStack {
+                                    Circle().fill(ink)
+                                    Image(systemName: "checkmark")
+                                        .font(.system(size: 18, weight: .bold))
+                                        .foregroundStyle(.black)
+                                }
+                                .frame(width: 38, height: 38)
+                                .transition(.opacity)
                             }
                         }
                         .foregroundStyle(option.rawValue == languageCode ? ink : Color.white.opacity(0.72))
                         .padding(.horizontal, 18).frame(minHeight: 66)
-                        .background(option.rawValue == languageCode ? Color.white.opacity(0.09) : .clear)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -111,51 +114,67 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 20) {
             Text(language.text("onboarding.device_title"))
                 .font(.system(size: 29, weight: .semibold, design: .serif)).foregroundStyle(ink)
-            Text(language.text("onboarding.device_description"))
-                .font(.body).foregroundStyle(.white.opacity(0.68))
-            HStack(spacing: 14) {
-                Image(systemName: "number").font(.title2.bold()).foregroundStyle(accent)
-                    .frame(width: 54, height: 54).background(accent.opacity(0.15), in: RoundedRectangle(cornerRadius: 14))
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(language.text("onboarding.device_label")).foregroundStyle(.white.opacity(0.65))
-                    Text(deviceID.map(maskIdentifier) ?? language.text("onboarding.device_waiting"))
-                        .font(.system(.body, design: .monospaced).weight(.semibold)).foregroundStyle(deviceID == nil ? .gray : .green)
-                        .lineLimit(1).minimumScaleFactor(0.7)
+
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(spacing: 14) {
+                    Image(systemName: "number")
+                        .font(.title2.bold()).foregroundStyle(accent)
+                        .frame(width: 54, height: 54)
+                        .background(accent.opacity(0.15), in: RoundedRectangle(cornerRadius: 14))
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(language.text("onboarding.device_label")).foregroundStyle(.white.opacity(0.65))
+                        Text(deviceID.map(maskIdentifier) ?? language.text("onboarding.device_waiting"))
+                            .font(.system(.body, design: .monospaced).weight(.semibold))
+                            .foregroundStyle(deviceID == nil ? .gray : .green)
+                            .lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                    Spacer(minLength: 0)
                 }
-                Spacer(minLength: 0)
-            }
-            .padding(16).background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 18))
-            Button(action: getDeviceID) {
-                HStack(spacing: 10) {
-                    if isWaitingForDevice { ProgressView().tint(.black) }
-                    else { Image(systemName: "arrow.down.to.line") }
-                    Text(language.text(deviceID == nil ? "onboarding.device_get" : "onboarding.device_get_again"))
+
+                Button(action: getDeviceID) {
+                    HStack(spacing: 10) {
+                        if isWaitingForDevice { ProgressView().tint(.black) }
+                        else { Image(systemName: "arrow.down.to.line") }
+                        Text(language.text(deviceID == nil ? "onboarding.device_get" : "onboarding.device_get_again"))
+                    }
+                    .font(.headline).foregroundStyle(.black)
+                    .frame(maxWidth: .infinity, minHeight: 58)
+                    .background(ink, in: RoundedRectangle(cornerRadius: 13))
                 }
-                .font(.headline).foregroundStyle(.black).frame(maxWidth: .infinity, minHeight: 54)
-                .background(ink, in: RoundedRectangle(cornerRadius: 14))
+                .disabled(isWaitingForDevice)
+                .buttonStyle(.plain)
+
+                if isWaitingForDevice {
+                    Text(language.text("onboarding.device_open_hint"))
+                        .font(.footnote).foregroundStyle(.white.opacity(0.58))
+                }
+                errorText
             }
-            .buttonStyle(.plain)
-            if isWaitingForDevice {
-                Text(language.text("onboarding.device_open_hint"))
-                    .font(.footnote).foregroundStyle(.white.opacity(0.58))
-            }
-            errorText
+            .padding(16)
+            .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 17))
+            .overlay(RoundedRectangle(cornerRadius: 17).stroke(.white.opacity(0.2), lineWidth: 1))
         }
     }
 
     private var keyPage: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(language.text("onboarding.key_title"))
-                .font(.system(size: 29, weight: .semibold, design: .serif)).foregroundStyle(ink)
-            Text(language.text("onboarding.key_description"))
-                .font(.body).foregroundStyle(.white.opacity(0.68))
-
             VStack(alignment: .leading, spacing: 14) {
-                SecureField(language.text("onboarding.key_placeholder"), text: $apiKey)
-                    .textInputAutocapitalization(.never).autocorrectionDisabled().foregroundStyle(.white)
-                    .padding(.horizontal, 16).frame(height: 58)
-                    .background(Color.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 13))
-                    .overlay(RoundedRectangle(cornerRadius: 13).stroke(.white.opacity(0.24), lineWidth: 1))
+                HStack(spacing: 12) {
+                    Image(systemName: "key.fill")
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.85))
+                        .frame(width: 44, height: 44)
+                        .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+
+                    SecureField(language.text("onboarding.key_placeholder"), text: $apiKey)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .foregroundStyle(.white)
+                        .frame(height: 58)
+                }
+                .padding(.horizontal, 12)
+                .background(Color.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 13))
+                .overlay(RoundedRectangle(cornerRadius: 13).stroke(.white.opacity(0.24), lineWidth: 1))
 
                 errorText
 
