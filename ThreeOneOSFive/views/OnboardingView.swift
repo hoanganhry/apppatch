@@ -140,22 +140,63 @@ struct OnboardingView: View {
     }
 
     private var keyPage: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            VStack(spacing: 16) {
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(language.text("onboarding.device_title"))
+                    .font(.headline).foregroundStyle(ink)
+                Text(language.text("onboarding.device_description"))
+                    .font(.footnote).foregroundStyle(.white.opacity(0.68))
+
+                HStack(spacing: 12) {
+                    Image(systemName: deviceID == nil ? "number" : "checkmark.seal.fill")
+                        .foregroundStyle(deviceID == nil ? accent : .green)
+                        .frame(width: 44, height: 44)
+                        .background((deviceID == nil ? accent : Color.green).opacity(0.15), in: RoundedRectangle(cornerRadius: 12))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(language.text("onboarding.device_label"))
+                            .font(.caption).foregroundStyle(.white.opacity(0.65))
+                        Text(deviceID.map(maskIdentifier) ?? language.text("onboarding.device_waiting"))
+                            .font(.system(.footnote, design: .monospaced).weight(.semibold))
+                            .foregroundStyle(deviceID == nil ? .gray : .green)
+                            .lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                    Spacer(minLength: 0)
+                }
+
+                Button(action: getDeviceID) {
+                    HStack(spacing: 8) {
+                        if isWaitingForDevice { ProgressView().tint(.black) }
+                        else { Image(systemName: "arrow.down.to.line") }
+                        Text(language.text(deviceID == nil ? "onboarding.device_get" : "onboarding.device_get_again"))
+                            .font(.headline)
+                    }
+                    .foregroundStyle(.black)
+                    .frame(maxWidth: .infinity, minHeight: 54)
+                    .background(ink, in: RoundedRectangle(cornerRadius: 13))
+                }
+                .disabled(isWaitingForDevice)
+                .buttonStyle(.plain)
+
+                if isWaitingForDevice {
+                    Text(language.text("onboarding.device_open_hint"))
+                        .font(.footnote).foregroundStyle(.white.opacity(0.58))
+                }
+            }
+            .padding(16)
+            .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 17))
+            .overlay(RoundedRectangle(cornerRadius: 17).stroke(.white.opacity(0.2), lineWidth: 1))
+
+            VStack(alignment: .leading, spacing: 14) {
+                Text(language.text("onboarding.key_title"))
+                    .font(.headline).foregroundStyle(ink)
                 SecureField(language.text("onboarding.key_placeholder"), text: $apiKey)
                     .textInputAutocapitalization(.never).autocorrectionDisabled().foregroundStyle(.white)
                     .padding(.horizontal, 16).frame(height: 58)
                     .background(Color.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 13))
                     .overlay(RoundedRectangle(cornerRadius: 13).stroke(.white.opacity(0.24), lineWidth: 1))
-                if deviceID == nil {
-                    Button(action: getDeviceID) {
-                        HStack(spacing: 8) {
-                            if isWaitingForDevice { ProgressView().tint(ink) }
-                            Text(language.text("onboarding.device_get"))
-                        }.font(.subheadline.weight(.medium)).foregroundStyle(ink)
-                    }.disabled(isWaitingForDevice)
-                }
+
                 errorText
+
                 Button(action: validateKey) {
                     HStack(spacing: 12) {
                         if isValidatingKey { ProgressView().tint(.black) }

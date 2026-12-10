@@ -128,11 +128,10 @@ enum HoangXuanTuAccount {
                     ?? "Máy chủ xác thực không phản hồi đúng định dạng (HTTP \(verifyHTTP.statusCode))."
                 throw NSError(domain: "HoangXuanTuAccount", code: verifyHTTP.statusCode, userInfo: [NSLocalizedDescriptionKey: message])
             }
-            guard let code = verifyObject?["device_code"] as? String,
-                  !code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-                throw NSError(domain: "HoangXuanTuAccount", code: verifyHTTP.statusCode, userInfo: [NSLocalizedDescriptionKey: "Máy chủ xác thực không trả về mã thiết bị hợp lệ."])
+            if let code = verifyObject?["device_code"] as? String,
+               !code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                try save(code, account: deviceCodeAccount)
             }
-            try save(code, account: deviceCodeAccount)
         }
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse else {
