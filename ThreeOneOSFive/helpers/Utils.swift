@@ -138,10 +138,11 @@ enum HoangXuanTuAccount {
         guard let http = response as? HTTPURLResponse else {
             throw URLError(.badServerResponse)
         }
-        let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let parsedObject = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
         guard (200..<300).contains(http.statusCode),
-              object?["success"] as? Bool == true else {
-            let message = object?["message"] as? String
+              let object = parsedObject,
+              object["success"] as? Bool == true else {
+            let message = parsedObject?["message"] as? String
                 ?? "Máy chủ key không phản hồi JSON hợp lệ (HTTP \(http.statusCode)). Hãy kiểm tra route /api/key-info và nhật ký triển khai."
             throw NSError(domain: "HoangXuanTuAccount", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: message])
         }
